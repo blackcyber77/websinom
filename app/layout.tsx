@@ -16,6 +16,8 @@ const lato = Lato({
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
+
+
 export const metadata: Metadata = {
   title: "Sinom Coffee & Space",
   description: "Elegant coffee shop and space in town",
