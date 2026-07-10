@@ -31,15 +31,18 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const isHomePage = pathname === "/";
+  const showSolidNav = !isHomePage || isScrolled;
+
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
-        isScrolled ? "bg-white/95 backdrop-blur-md shadow-sm" : "bg-transparent"
+        showSolidNav ? "bg-white/95 backdrop-blur-md shadow-sm" : "bg-transparent"
       }`}
     >
       <div className={`flex items-center justify-between h-20 ${SECTION_PADDING.x}`}>
         {/* Logo */}
-        <Link href="/" className={`font-playfair text-2xl font-bold transition-colors ${isScrolled ? "text-primary" : "text-primary md:text-white"}`}>
+        <Link href="/" className={`font-playfair text-2xl font-bold transition-colors ${showSolidNav ? "text-primary" : "text-primary md:text-white"}`}>
           Sinom
         </Link>
 
@@ -54,7 +57,7 @@ export default function Navbar() {
                 className={`font-lato text-sm uppercase tracking-wider transition-colors hover:text-accent ${
                   isActive 
                     ? "text-accent font-bold" 
-                    : isScrolled ? "text-neutral-800" : "text-white"
+                    : showSolidNav ? "text-neutral-800" : "text-white"
                 }`}
               >
                 {link.name}
@@ -66,7 +69,7 @@ export default function Navbar() {
         {/* Mobile Menu Toggle */}
         <button
           className={`md:hidden p-2 -mr-2 flex items-center justify-center min-h-[44px] min-w-[44px] transition-colors ${
-            isScrolled ? "text-primary" : "text-primary" // Sesuaikan kalau hero pakai dark background, ganti ke text-white
+            showSolidNav ? "text-primary" : "text-white"
           }`}
           onClick={() => setIsMobileMenuOpen(true)}
           aria-label="Buka menu navigasi"
