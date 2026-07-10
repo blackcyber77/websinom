@@ -1,13 +1,26 @@
+export interface MenuItem {
+  id: string;
+  name: string;
+  category: string;
+  price: string;
+  description: string;
+  image: string;
+  featured?: boolean;
+  featuredOrder?: number;
+}
+
 export const MENU_CATEGORIES = ["Semua", "Coffee", "Non-Coffee", "Pastry", "Main Course"];
 
-export const MENU_DATA = [
+export const MENU_DATA: MenuItem[] = [
   {
     id: "c1",
     name: "Sinom Signature Latte",
     category: "Coffee",
     price: "Rp 35.000",
     description: "Espresso house blend kami dipadukan dengan susu creamy dan sentuhan sirup aren spesial rahasia dapur Sinom.",
-    image: "/images/menu-placeholder.webp"
+    image: "/images/menu-placeholder.webp",
+    featured: true,
+    featuredOrder: 1,
   },
   {
     id: "c2",
@@ -23,7 +36,9 @@ export const MENU_DATA = [
     category: "Coffee",
     price: "Rp 30.000",
     description: "Kopi seduh manual V60 yang didinginkan seketika untuk menjaga aroma floral dan fruity-nya.",
-    image: "/images/menu-placeholder.webp"
+    image: "/images/menu-placeholder.webp",
+    featured: true,
+    featuredOrder: 2,
   },
   {
     id: "nc1",
@@ -31,7 +46,9 @@ export const MENU_DATA = [
     category: "Non-Coffee",
     price: "Rp 38.000",
     description: "Bubuk matcha premium Uji Jepang yang di-whisk sempurna dipadukan dengan susu segar.",
-    image: "/images/menu-placeholder.webp"
+    image: "/images/menu-placeholder.webp",
+    featured: true,
+    featuredOrder: 3,
   },
   {
     id: "nc2",
@@ -55,7 +72,9 @@ export const MENU_DATA = [
     category: "Pastry",
     price: "Rp 32.000",
     description: "Pastry renyah berlapis dengan isian cokelat lumer dan taburan kacang almond panggang.",
-    image: "/images/menu-placeholder.webp"
+    image: "/images/menu-placeholder.webp",
+    featured: true,
+    featuredOrder: 4,
   },
   {
     id: "m1",
@@ -63,7 +82,9 @@ export const MENU_DATA = [
     category: "Main Course",
     price: "Rp 45.000",
     description: "Nasi goreng rempah khas nusantara dengan topping ayam katsu goreng renyah dan telur mata sapi.",
-    image: "/images/menu-placeholder.webp"
+    image: "/images/menu-placeholder.webp",
+    featured: true,
+    featuredOrder: 5,
   },
   {
     id: "m2",
@@ -74,3 +95,9 @@ export const MENU_DATA = [
     image: "/images/menu-placeholder.webp"
   },
 ];
+
+export function getFeaturedMenu(): MenuItem[] {
+  return MENU_DATA.filter((item) => item.featured).sort(
+    (a, b) => (a.featuredOrder || 0) - (b.featuredOrder || 0)
+  );
+}
